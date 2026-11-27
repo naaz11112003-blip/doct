@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Implant Dental Clinic | Greater Noida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar for chat messages and JSON viewer */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.15); opacity: 0; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #0d9488;
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes bounce-dot {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        .typing-dot {
+            animation: bounce-dot 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Top Clinic Info Bar -->
+    <div class="bg-teal-900 text-teal-50 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-teal-400"></i> S-11, Gamma Shopping Complex, Jagat Farm, Gamma-1, Greater Noida</span>
+                <span class="hidden md:flex items-center gap-1.5"><i class="fa-regular fa-clock text-teal-400"></i> Published Hours: 9:00 AM – 9:00 PM</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+919971963789" class="hover:text-white transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-phone text-teal-400"></i> +91 99719 63789
+                </a>
+                <button onclick="toggleLeadInspector()" class="bg-teal-800 hover:bg-teal-700 text-teal-100 px-2.5 py-1 rounded-full text-[11px] font-medium transition flex items-center gap-1.5 border border-teal-700">
+                    <i class="fa-solid fa-database text-teal-300"></i> Clinic CRM Lead JSON (<span id="lead-badge-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-30 border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-cyan-700 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-tooth text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Executive Implant Dental Clinic</h1>
+                    <p class="text-xs text-teal-700 font-medium">Dr. K.D. Chaudhary &bull; MDS Multispecialty Care</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#services" class="hover:text-teal-700 transition">Treatments</a>
+                <a href="#doctor" class="hover:text-teal-700 transition">Lead Specialist</a>
+                <a href="#location" class="hover:text-teal-700 transition">Location</a>
+            </nav>
+            <div class="flex items-center gap-2.5">
+                <button onclick="openChatAndTrigger('Book an Appointment')" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>Book Consultation</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-teal-50/70 via-white to-slate-50 pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-100/80 text-teal-800 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                        21+ Years of Clinical Excellence in Greater Noida
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.15]">
+                        Specialist-Led Dental Implants &amp; Multispecialty Care Under One Roof
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                        Led by <strong class="text-slate-800 font-semibold">Dr. K.D. Chaudhary</strong> and an MDS-qualified dental team at Jagat Farm, Gamma-1. Modern digital imaging, strict sterilization, and personalized care for children, adults, and seniors.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="openChatAndTrigger('Book an Appointment')" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2.5">
+                            <span>Request Appointment</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </button>
+                        <button onclick="openChatAndTrigger('Ask About Dental Implants')" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold px-5 py-3.5 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-tooth text-teal-600"></i>
+                            <span>Dental Implant Enquiry</span>
+                        </button>
+                        <button onclick="openChatAndTrigger('I\'m Experiencing Tooth Pain')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold px-4 py-3.5 rounded-xl transition flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-kit-medical"></i>
+                            <span>Tooth Pain / Urgent Care</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-teal-700">21+ Yrs</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Clinical Experience</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-teal-700">MDS</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Specialist Team</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-teal-700">100%</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Strict Sterilization</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Quick-Prompt Card on Hero -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl shadow-xl border border-slate-200/90 p-6 space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-teal-600 text-white flex items-center justify-center relative">
+                                    <i class="fa-solid fa-headset text-lg"></i>
+                                    <span class="w-3 h-3 bg-emerald-400 border-2 border-white rounded-full absolute bottom-0 right-0"></span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">24/7 Virtual Dental Receptionist</h3>
+                                    <p class="text-xs text-slate-500">Instant answers &amp; appointment requests</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">Online</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Try clicking any topic below to launch the guided AI Receptionist conversation:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button onclick="openChatAndTrigger('Book an Appointment')" class="text-left p-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 transition group">
+                                <div class="text-teal-600 text-sm mb-1"><i class="fa-regular fa-calendar-plus"></i></div>
+                                <div class="font-semibold text-xs text-slate-800 group-hover:text-teal-800">Book Appointment</div>
+                                <div class="text-[11px] text-slate-500">Step-by-step slot request</div>
+                            </button>
+                            <button onclick="openChatAndTrigger('Ask About Dental Implants')" class="text-left p-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 transition group">
+                                <div class="text-teal-600 text-sm mb-1"><i class="fa-solid fa-tooth"></i></div>
+                                <div class="font-semibold text-xs text-slate-800 group-hover:text-teal-800">Dental Implants</div>
+                                <div class="text-[11px] text-slate-500">Fixed tooth replacement</div>
+                            </button>
+                            <button onclick="openChatAndTrigger('I\'m Experiencing Tooth Pain')" class="text-left p-3 rounded-xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 transition group">
+                                <div class="text-rose-600 text-sm mb-1"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <div class="font-semibold text-xs text-slate-800 group-hover:text-rose-800">Tooth Pain Triage</div>
+                                <div class="text-[11px] text-slate-500">Urgent priority enquiry</div>
+                            </button>
+                            <button onclick="openChatAndTrigger('Clinic Location & Timings')" class="text-left p-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 transition group">
+                                <div class="text-teal-600 text-sm mb-1"><i class="fa-solid fa-map-location-dot"></i></div>
+                                <div class="font-semibold text-xs text-slate-800 group-hover:text-teal-800">Location &amp; Hours</div>
+                                <div class="text-[11px] text-slate-500">Jagat Farm, Gamma-1</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatments Section -->
+    <section id="services" class="py-16 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Comprehensive Dental Treatments</h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-2">Click any treatment to ask our Virtual Receptionist for details or request a consultation.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" id="services-grid">
+                <!-- Populated by JS for clean interactivity -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Dentist & Location Section -->
+    <section id="doctor" class="py-16 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8">
+            <!-- Doctor Card -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">Lead Specialist</span>
+                    <h3 class="text-2xl font-bold text-slate-900 mt-4">Dr. K.D. Chaudhary</h3>
+                    <p class="text-sm text-slate-500 font-medium mt-1">MDS &bull; 21+ Years Clinical Experience</p>
+                    <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+                        Specializing in Prosthodontics, Dental Implants, Full Mouth Rehabilitation, Restorative Dentistry, Smile Design, and Complex Dental Treatments. Serving families across Jagat Farm, Gamma, Alpha, Pari Chowk, and Greater Noida.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-5">
+                        <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-medium">Prosthodontics</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-medium">Dental Implants</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-medium">Full Mouth Rehab</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-medium">Smile Design</span>
+                    </div>
+                </div>
+                <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                    <button onclick="openChatAndTrigger('Book an Appointment')" class="text-sm font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1.5">
+                        <span>Consult with Dr. K.D. Chaudhary</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Location Card -->
+            <div id="location" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-700 bg-cyan-50 px-3 py-1 rounded-full">Visit Our Clinic</span>
+                    <h3 class="text-2xl font-bold text-slate-900 mt-4">Greater Noida Location</h3>
+                    <div class="space-y-3 mt-4 text-sm text-slate-600">
+                        <p class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-teal-600 mt-1"></i>
+                            <span><strong>Executive Implant Dental Clinic</strong><br>S-11, Gamma Shopping Complex, Near PNB Bank, Jagat Farm, Gamma-1, Greater Noida, Uttar Pradesh – 201310, India.</span>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fa-solid fa-square-parking text-teal-600"></i>
+                            <span>Convenient parking available nearby in Gamma Shopping Complex.</span>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fa-regular fa-clock text-teal-600"></i>
+                            <span>Published Hours: 9:00 AM – 9:00 PM (Confirm operating day with clinic)</span>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-teal-600"></i>
+                            <a href="tel:+919971963789" class="font-semibold text-slate-800 hover:text-teal-700">+91 99719 63789</a>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fa-regular fa-envelope text-teal-600"></i>
+                            <a href="mailto:drkdchaudhary99@gmail.com" class="hover:text-teal-700">drkdchaudhary99@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-3">
+                    <a href="https://maps.google.com/?q=Executive+Implant+Dental+Clinic+Gamma+Shopping+Complex+Jagat+Farm+Greater+Noida" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Open in Google Maps
+                    </a>
+                    <button onclick="openChatAndTrigger('Talk to the Clinic')" class="text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 px-4 py-2.5 rounded-xl transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume"></i> Request Callback
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 Executive Implant Dental Clinic, Greater Noida. All rights reserved.</p>
+            <p class="text-slate-500">AI Virtual Receptionist Demo &bull; Patient privacy protected &bull; No medical diagnosis provided</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- CLINIC CRM LEAD INSPECTOR MODAL (Shows Structured JSON Output Rule 12) -->
+    <!-- ===================================================================== -->
+    <div id="lead-inspector-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-server text-teal-400"></i>
+                    <div>
+                        <h3 class="font-bold text-sm">Clinic Lead Management &amp; JSON Output</h3>
+                        <p class="text-[11px] text-slate-400">Structured lead records generated by the AI Receptionist</p>
+                    </div>
+                </div>
+                <button onclick="toggleLeadInspector()" class="text-slate-400 hover:text-white p-1.5 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto chat-scroll space-y-4 flex-1 bg-slate-50" id="lead-records-container">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="px-5 py-3 bg-white border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
+                <span>Note: Live booking system status is currently <strong>Request Mode (Offline Clinic Confirmation)</strong>.</span>
+                <button onclick="toggleLeadInspector()" class="bg-slate-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-slate-700">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING AI CHATBOT WIDGET                                            -->
+    <!-- ===================================================================== -->
+    <div id="chat-widget-container" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+        
+        <!-- Chat Window -->
+        <div id="chat-window" class="w-[calc(100vw-2rem)] sm:w-[400px] h-[580px] max-h-[calc(100vh-6.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden mb-3 transition-all duration-200 origin-bottom-right">
+            
+            <!-- Chat Header -->
+            <div class="bg-gradient-to-r from-teal-700 to-cyan-800 text-white px-4 py-3.5 flex items-center justify-between shrink-0 shadow-xs">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-xs flex items-center justify-center relative border border-white/25">
+                        <i class="fa-solid fa-tooth text-lg text-white"></i>
+                        <span class="w-2.5 h-2.5 bg-emerald-400 border-2 border-teal-800 rounded-full absolute bottom-0 right-0"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm leading-tight">Executive Implant Dental</h3>
+                        <p class="text-[11px] text-teal-100 flex items-center gap-1.5">
+                            <span>AI Virtual Receptionist</span>
+                            <span>&bull;</span>
+                            <span class="text-emerald-300 font-medium">Online</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <a href="tel:+919971963789" title="Call Clinic: +91 99719 63789" class="p-2 hover:bg-white/10 rounded-lg transition text-teal-100 hover:text-white">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </a>
+                    <button onclick="resetChat()" title="Start Over" class="p-2 hover:bg-white/10 rounded-lg transition text-teal-100 hover:text-white">
+                        <i class="fa-solid fa-rotate-right text-sm"></i>
+                    </button>
+                    <button onclick="toggleChat()" title="Minimize Chat" class="p-2 hover:bg-white/10 rounded-lg transition text-teal-100 hover:text-white">
+                        <i class="fa-solid fa-chevron-down text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Privacy Notice Banner -->
+            <div class="bg-teal-50/90 border-b border-teal-100 px-3.5 py-1.5 text-[11px] text-teal-800 flex items-center justify-between shrink-0">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-teal-600"></i> Info used solely for appointment &amp; clinic follow-up.</span>
+            </div>
+
+            <!-- Chat Messages Feed -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/70 chat-scroll">
+                <!-- Messages injected dynamically -->
+            </div>
+
+            <!-- Interactive Quick Replies / Calendar / Special Inputs Container -->
+            <div id="chat-interactive-area" class="px-3.5 pt-2 pb-1 bg-white border-t border-slate-100 max-h-44 overflow-y-auto chat-scroll shrink-0">
+                <!-- Quick reply buttons or date picker injected here -->
+            </div>
+
+            <!-- Text Input Form -->
+            <form id="chat-form" onsubmit="handleUserSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+                <input 
+                    type="text" 
+                    id="chat-input" 
+                    autocomplete="off"
+                    placeholder="Type your message or question..." 
+                    class="flex-1 bg-slate-100 hover:bg-slate-200/60 focus:bg-white text-slate-800 text-sm rounded-xl px-3.5 py-2.5 border border-transparent focus:border-teal-500 focus:outline-none transition"
+                >
+                <button 
+                    type="submit" 
+                    id="chat-send-btn"
+                    class="bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-xs transition shrink-0"
+                    aria-label="Send message"
+                >
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Launcher Button -->
+        <button 
+            id="chat-launcher" 
+            onclick="toggleChat()" 
+            class="bg-teal-600 hover:bg-teal-700 text-white rounded-full px-5 py-3.5 shadow-xl hover:shadow-2xl transition flex items-center gap-3 pulse-ring relative"
+        >
+            <i class="fa-solid fa-comment-medical text-xl"></i>
+            <span class="font-semibold text-sm hidden sm:inline">Chat with Receptionist</span>
+        </button>
+    </div>
+
+    <script>
+        // =========================================================================
+        // EXECUTIVE IMPLANT DENTAL CLINIC - VIRTUAL RECEPTIONIST ENGINE
+        // =========================================================================
+
+        const CLINIC_INFO = {
+            name: "Executive Implant Dental Clinic",
+            address: "S-11, Gamma Shopping Complex, Near PNB Bank, Jagat Farm, Gamma-1, Greater Noida, Uttar Pradesh – 201310, India.",
+            mapsUrl: "https://maps.google.com/?q=Executive+Implant+Dental+Clinic+Gamma+Shopping+Complex+Jagat+Farm+Greater+Noida",
+            phone: "+91 99719 63789",
+            email: "drkdchaudhary99@gmail.com",
+            doctor: "Dr. K.D. Chaudhary",
+            liveBookingConnected: false // Rule 9: Explicitly differentiates request vs confirmed slot
+        };
+
+        // Treatment Knowledge Base (Section 5 - Non-diagnostic, patient-friendly)
+        const TREATMENTS = [
+            {
+                id: "implants",
+                title: "Dental Implants",
+                icon: "fa-tooth",
+                short: "Fixed replacement options for missing teeth.",
+                explanation: "Dental implants are replacement options for missing teeth designed to restore function and appearance. Suitability depends on bone health, oral condition, and a dentist's clinical assessment."
+            },
+            {
+                id: "rct",
+                title: "Root Canal Treatment",
+                icon: "fa-shield-heart",
+                short: "Preserve natural teeth affected internally.",
+                explanation: "Root canal treatment addresses problems affecting the inside of a tooth to help preserve your natural tooth. Our dentist will assess the tooth and discuss appropriate pain management options."
+            },
+            {
+                id: "cosmetic",
+                title: "Cosmetic Dentistry & Smile Makeovers",
+                icon: "fa-wand-magic-sparkles",
+                short: "Personalized aesthetic smile enhancements.",
+                explanation: "Cosmetic dentistry and smile makeovers involve personalized planning based on your smile, facial features, and expectations to enhance the appearance of your teeth."
+            },
+            {
+                id: "veneers",
+                title: "Dental Veneers",
+                icon: "fa-gem",
+                short: "Thin custom restorations for front teeth.",
+                explanation: "Dental veneers are thin custom restorations used to improve the appearance of teeth in selected cases, following a thorough clinical evaluation."
+            },
+            {
+                id: "whitening",
+                title: "Teeth Whitening",
+                icon: "fa-sun",
+                short: "Professional care for tooth discoloration.",
+                explanation: "Teeth whitening includes professional dental procedures intended to improve the appearance of tooth discoloration safely under clinical supervision."
+            },
+            {
+                id: "gum",
+                title: "Gum Treatment",
+                icon: "fa-notes-medical",
+                short: "Care for bleeding or inflamed gums.",
+                explanation: "Gum treatment provides specialized care for gum inflammation, bleeding gums, and other periodontal concerns to support healthy oral tissues."
+            },
+            {
+                id: "scaling",
+                title: "Dental Scaling & Cleaning",
+                icon: "fa-sparkles",
+                short: "Remove plaque, tartar, and surface deposits.",
+                explanation: "Dental scaling is a professional cleaning procedure to gently remove plaque, tartar, and deposits from teeth to maintain healthy gums and teeth."
+            },
+            {
+                id: "crowns",
+                title: "Crowns & Bridges",
+                icon: "fa-crown",
+                short: "Strengthen damaged teeth or bridge gaps.",
+                explanation: "Dental crowns and bridges are custom restorations used to strengthen damaged teeth or replace missing teeth for comfortable chewing and appearance."
+            },
+            {
+                id: "fillings",
+                title: "Dental Fillings",
+                icon: "fa-fill-drip",
+                short: "Repair cavities and minor tooth damage.",
+                explanation: "Dental fillings are used to restore teeth affected by cavities or minor structural damage, helping protect the tooth from further decay."
+            },
+            {
+                id: "braces",
+                title: "Braces & Clear Aligners",
+                icon: "fa-teeth-open",
+                short: "Orthodontic teeth alignment solutions.",
+                explanation: "We offer orthodontic options including traditional braces and clear aligners to improve the alignment and positioning of teeth for children and adults."
+            },
+            {
+                id: "wisdom",
+                title: "Wisdom Tooth & Extractions",
+                icon: "fa-user-doctor",
+                short: "Assessment and gentle removal when needed.",
+                explanation: "We provide careful clinical assessment and removal of wisdom teeth or damaged teeth when the dentist determines it is clinically necessary."
+            },
+            {
+                id: "pediatric",
+                title: "Pediatric Dentistry",
+                icon: "fa-child-reaching",
+                short: "Gentle dental care for children.",
+                explanation: "Our family-friendly pediatric dental care focuses on preventive checkups, gentle treatments, and positive dental habits for children."
+            },
+            {
+                id: "fmr",
+                title: "Full Mouth Rehabilitation",
+                icon: "fa-layer-group",
+                short: "Comprehensive care for multiple dental needs.",
+                explanation: "Full mouth rehabilitation involves comprehensive, step-by-step treatment planning for patients with multiple dental concerns affecting bite, function, or appearance."
+            },
+            {
+                id: "sedation",
+                title: "Conscious Sedation Dentistry",
+                icon: "fa-heart-pulse",
+                short: "Relaxed care for anxious patients.",
+                explanation: "Conscious sedation options may help certain patients feel more relaxed during dental procedures, subject to clinical suitability and dentist assessment."
+            }
+        ];
+
+        // Conversation & Lead State
+        let chatState = {
+            isOpen: true,
+            flow: "IDLE", // IDLE, BOOKING, URGENT_TRIAGE, HANDOFF, OTHER_CONCERN_INPUT
+            step: 0,
+            editingField: null,
+            leadData: createEmptyLead(),
+            submittedLeads: []
+        };
+
+        function createEmptyLead() {
+            return {
+                patient_name: "",
+                patient_phone: "",
+                patient_email: "",
+                patient_type: "",
+                treatment_interest: "",
+                preferred_date: "",
+                preferred_time: "",
+                additional_notes: "",
+                lead_status: "New Appointment Request",
+                urgency: "Routine",
+                source: "Website Chatbot"
+            };
+        }
+
+        // Populate Services Grid on the Landing Page
+        function renderLandingServices() {
+            const grid = document.getElementById("services-grid");
+            grid.innerHTML = TREATMENTS.slice(0, 8).map(t => `
+                <div onclick="openChatAndTrigger('${t.title}')" class="bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-teal-400 hover:shadow-md transition cursor-pointer group flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-teal-100/80 text-teal-700 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center transition mb-4">
+                            <i class="fa-solid ${t.icon}"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base group-hover:text-teal-700 transition">${t.title}</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${t.short}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-teal-700 flex items-center justify-between">
+                        <span>Ask AI Receptionist</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // =========================================================================
+        // CHAT UI HELPERS
+        // =========================================================================
+
+        function toggleChat() {
+            const win = document.getElementById("chat-window");
+            chatState.isOpen = !chatState.isOpen;
+            if (chatState.isOpen) {
+                win.classList.remove("hidden");
+            } else {
+                win.classList.add("hidden");
+            }
+        }
+
+        function openChatAndTrigger(actionText) {
+            if (!chatState.isOpen) {
+                toggleChat();
+            }
+            processUserMessage(actionText);
+        }
+
+        function resetChat() {
+            chatState.flow = "IDLE";
+            chatState.step = 0;
+            chatState.editingField = null;
+            chatState.leadData = createEmptyLead();
+            document.getElementById("chat-messages").innerHTML = "";
+            showWelcomeMessage();
+        }
+
+        function appendBotMessage(text, delay = 350) {
+            const container = document.getElementById("chat-messages");
+            
+            // Show typing indicator briefly for natural conversational feel
+            const typingId = "typing-" + Date.now();
+            const typingHtml = `
+                <div id="${typingId}" class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-teal-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">
+                        <i class="fa-solid fa-tooth"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200/90 rounded-2xl rounded-tl-sm px-4 py-3 shadow-2xs flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-teal-500 rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-teal-500 rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-teal-500 rounded-full typing-dot"></span>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML("beforeend", typingHtml);
+            scrollToBottom();
+
+            setTimeout(() => {
+                const typingEl = document.getElementById(typingId);
+                if (typingEl) typingEl.remove();
+
+                const formattedText = formatMessageText(text);
+                const msgHtml = `
+                    <div class="flex items-start gap-2.5 animate-fade-in">
+                        <div class="w-7 h-7 rounded-full bg-teal-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5 shadow-2xs">
+                            <i class="fa-solid fa-tooth"></i>
+                        </div>
+                        <div class="bg-white border border-slate-200/90 text-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-2xs max-w-[85%]">
+                            ${formattedText}
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML("beforeend", msgHtml);
+                scrollToBottom();
+            }, delay);
+        }
+
+        function appendUserMessage(text) {
+            const container = document.getElementById("chat-messages");
+            const safeText = escapeHtml(text);
+            const msgHtml = `
+                <div class="flex justify-end">
+                    <div class="bg-teal-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-2xs max-w-[82%]">
+                        ${safeText}
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML("beforeend", msgHtml);
+            scrollToBottom();
+        }
+
+        function formatMessageText(text) {
+            let safe = escapeHtml(text);
+            // Convert URLs to clickable links
+            safe = safe.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-medium hover:text-teal-900">View on Google Maps</a>');
+            // Convert newlines to <br>
+            safe = safe.replace(/\n/g, "<br>");
+            return safe;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById("chat-messages");
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function setQuickReplies(options, type = "pills") {
+            const area = document.getElementById("chat-interactive-area");
+            if (!options || options.length === 0) {
+                area.innerHTML = "";
+                return;
+            }
+
+            if (type === "calendar") {
+                const today = new Date().toISOString().split("T")[0];
+                area.innerHTML = `
+                    <div class="flex items-center gap-2 py-1">
+                        <input type="date" id="booking-date-picker" min="${today}" class="flex-1 text-xs border border-slate-300 rounded-xl px-3 py-2 text-slate-700 focus:border-teal-500 focus:outline-none">
+                        <button onclick="submitCalendarDate()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Select Date</button>
+                    </div>
+                `;
+                return;
+            }
+
+            area.innerHTML = `
+                <div class="flex flex-wrap gap-1.5 py-1">
+                    ${options.map(opt => {
+                        const isDanger = opt.toLowerCase().includes("pain") || opt.toLowerCase().includes("emergency") || opt.toLowerCase().includes("cancel");
+                        const isPrimary = opt.toLowerCase().includes("confirm") || opt.toLowerCase().includes("book");
+                        let btnClass = "bg-teal-50 hover:bg-teal-100 text-teal-800 border-teal-200";
+                        if (isDanger) btnClass = "bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200";
+                        if (isPrimary) btnClass = "bg-teal-600 hover:bg-teal-700 text-white border-teal-600 shadow-2xs";
+
+                        return `<button type="button" onclick="handleQuickReply('${opt.replace(/'/g, "\\'")}')" class="text-xs font-medium px-3 py-1.5 rounded-full border transition cursor-pointer ${btnClass}">${opt}</button>`;
+                    }).join("")}
+                </div>
+            `;
+        }
+
+        function handleQuickReply(value) {
+            processUserMessage(value);
+        }
+
+        function submitCalendarDate() {
+            const picker = document.getElementById("booking-date-picker");
+            if (!picker || !picker.value) {
+                appendBotMessage("Please choose a preferred date from the calendar so I can include it in your request. 📅", 200);
+                return;
+            }
+            const today = new Date().toISOString().split("T")[0];
+            if (picker.value < today) {
+                appendBotMessage("Please select today or a future date for your visit. 📅", 200);
+                return;
+            }
+            const dateObj = new Date(picker.value + "T00:00:00");
+            const formatted = dateObj.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+            processUserMessage(formatted);
+        }
+
+        function handleUserSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = "";
+            processUserMessage(text);
+        }
+
+        // =========================================================================
+        // WELCOME MESSAGE (Section 3)
+        // =========================================================================
+        function showWelcomeMessage() {
+            const welcomeText = `Hi there! 👋 Welcome to Executive Implant Dental Clinic.\nI'm your virtual dental assistant. I can help you explore our dental treatments, answer questions, or book an appointment with our dental team.\nHow can I help you today?`;
+            appendBotMessage(welcomeText, 150);
+            setTimeout(() => {
+                setQuickReplies([
+                    "Book an Appointment",
+                    "Explore Dental Treatments",
+                    "I'm Experiencing Tooth Pain",
+                    "Ask About Dental Implants",
+                    "Clinic Location & Timings",
+                    "Talk to the Clinic"
+                ]);
+            }, 200);
+        }
+
+        // =========================================================================
+        // CORE CONVERSATIONAL ROUTER & WORKFLOWS
+        // =========================================================================
+        function processUserMessage(rawText) {
+            appendUserMessage(rawText);
+            const text = rawText.trim();
+            const lower = text.toLowerCase();
+
+            // 1. Check Red-Flag Medical Emergencies First (Section 7 Safety Guardrail)
+            if (
+                lower.includes("difficulty breathing") ||
+                lower.includes("can't breathe") ||
+                lower.includes("cannot breathe") ||
+                lower.includes("difficulty swallowing") ||
+                lower.includes("can't swallow") ||
+                lower.includes("rapidly spreading swelling")
+            ) {
+                setQuickReplies(["Call Clinic: +91 99719 63789", "Main Menu"]);
+                appendBotMessage(
+                    "⚠️ If you are experiencing difficulty breathing or swallowing, or rapidly spreading swelling, please seek emergency medical care at the nearest hospital immediately rather than waiting for a dental appointment."
+                );
+                return;
+            }
+
+            // Global Navigation Overrides
+            if (lower === "main menu" || lower === "start again") {
+                chatState.flow = "IDLE";
+                chatState.step = 0;
+                chatState.leadData = createEmptyLead();
+                showWelcomeMessage();
+                return;
+            }
+
+            if (lower === "cancel" && chatState.flow !== "IDLE") {
+                chatState.flow = "IDLE";
+                chatState.step = 0;
+                chatState.leadData = createEmptyLead();
+                appendBotMessage("No problem at all! I've cancelled that request. How else can I assist you today? 😊");
+                setQuickReplies([
+                    "Book an Appointment",
+                    "Explore Dental Treatments",
+                    "Ask About Dental Implants",
+                    "Clinic Location & Timings"
+                ]);
+                return;
+            }
+
+            // Route Active Multi-Step Flows
+            if (chatState.flow === "BOOKING") {
+                handleBookingStep(text);
+                return;
+            }
+
+            if (chatState.flow === "URGENT_TRIAGE") {
+                handleUrgentTriageStep(text);
+                return;
+            }
+
+            if (chatState.flow === "HANDOFF") {
+                handleHandoffStep(text);
+                return;
+            }
+
+            // =====================================================================
+            // IDLE STATE INTENT DETECTION
+            // =====================================================================
+
+            // A. Tooth Pain / Dental Emergency (Section 7)
+            if (
+                lower.includes("tooth pain") ||
+                lower.includes("toothache") ||
+                lower.includes("pain") ||
+                lower.includes("emergency") ||
+                lower.includes("swelling") ||
+                lower.includes("bleeding") ||
+                lower.includes("broken tooth") ||
+                lower.includes("injury")
+            ) {
+                startUrgentTriage(text);
+                return;
+            }
+
+            // B. Dental Implant Enquiry Flow (Section 6)
+            if (lower === "ask about dental implants" || lower === "dental implant consultation") {
+                appendBotMessage(
+                    "Dental implants are a fixed tooth replacement option designed to restore the appearance and function of missing teeth. At Executive Implant Dental Clinic, implant treatment planning is led by an experienced dental team.\nWould you like to book a consultation to discuss whether dental implants may be suitable for you?"
+                );
+                setQuickReplies([
+                    "Book Implant Consultation",
+                    "Know More About Implants",
+                    "Talk to the Clinic"
+                ]);
+                return;
+            }
+
+            if (lower === "book implant consultation") {
+                startBookingFlow("Dental implants / Missing teeth");
+                return;
+            }
+
+            if (lower === "know more about implants") {
+                appendBotMessage(
+                    "Dental implants are placed in the jawbone to support custom replacement teeth that look and feel natural. Suitability depends on bone health, oral condition, and Dr. K.D. Chaudhary's clinical assessment.\nWould you like me to help you book an implant consultation?"
+                );
+                setQuickReplies(["Book Implant Consultation", "Ask Implant Cost", "Main Menu"]);
+                return;
+            }
+
+            // Implant / Treatment Pricing Questions (Section 6 & 9)
+            if (lower.includes("cost") || lower.includes("price") || lower.includes("charges") || lower.includes("fee") || lower.includes("how much")) {
+                appendBotMessage(
+                    "The cost of dental treatments and implants depends on your dental condition, the type of restoration, and whether additional procedures are required. Our dentist will assess your condition and explain the treatment options and cost during your consultation.\nWould you like me to help you book a consultation?"
+                );
+                setQuickReplies(["Book an Appointment", "Explore Dental Treatments", "Talk to the Clinic"]);
+                return;
+            }
+
+            // C. Start Appointment Booking (Section 4)
+            if (
+                lower.includes("book") ||
+                lower.includes("appointment") ||
+                lower.includes("schedule") ||
+                lower.includes("consult")
+            ) {
+                startBookingFlow();
+                return;
+            }
+
+            // D. Explore Dental Treatments (Section 5 & 14)
+            if (lower.includes("explore") || lower === "dental treatments" || lower === "treatments") {
+                appendBotMessage("We offer comprehensive, specialist-led dental treatments under one roof. Which treatment would you like to know more about? 🦷");
+                setQuickReplies([
+                    "Dental Implants",
+                    "Root Canal Treatment",
+                    "Braces & Clear Aligners",
+                    "Teeth Whitening",
+                    "Crowns & Bridges",
+                    "Gum Treatment",
+                    "Dental Scaling & Cleaning",
+                    "Pediatric Dentistry",
+                    "Smile Makeovers",
+                    "Full Mouth Rehabilitation",
+                    "Book an Appointment"
+                ]);
+                return;
+            }
+
+            // Check Specific Treatment Match (Section 5)
+            const matchedTreatment = TREATMENTS.find(t =>
+                lower.includes(t.title.toLowerCase()) ||
+                (t.id === "rct" && lower.includes("root canal")) ||
+                (t.id === "braces" && (lower.includes("braces") || lower.includes("aligner"))) ||
+                (t.id === "scaling" && (lower.includes("cleaning") || lower.includes("scaling"))) ||
+                (t.id === "pediatric" && (lower.includes("child") || lower.includes("kids") || lower.includes("pediatric"))) ||
+                (t.id === "cosmetic" && (lower.includes("smile") || lower.includes("cosmetic"))) ||
+                (t.id === "wisdom" && (lower.includes("wisdom") || lower.includes("extraction"))) ||
+                (t.id === "sedation" && lower.includes("sedation"))
+            );
+
+            if (matchedTreatment) {
+                appendBotMessage(
+                    `${matchedTreatment.explanation}\nWould you like me to help you book a consultation with our dentist? 😊`
+                );
+                setQuickReplies([
+                    "Book an Appointment",
+                    "Explore Dental Treatments",
+                    "Main Menu"
+                ]);
+                return;
+            }
+
+            // E. Location & Opening Hours (Section 8)
+            if (
+                lower.includes("location") ||
+                lower.includes("address") ||
+                lower.includes("where") ||
+                lower.includes("timing") ||
+                lower.includes("hours") ||
+                lower.includes("open")
+            ) {
+                appendBotMessage(
+                    `We're located at:\n📍 Executive Implant Dental Clinic\nS-11, Gamma Shopping Complex,\nNear PNB Bank, Jagat Farm,\nGamma-1, Greater Noida, Uttar Pradesh – 201310.\nParking is available nearby.\nGoogle Maps: ${CLINIC_INFO.mapsUrl}\n\nPublished clinic hours are 9 AM–9 PM, though please confirm your preferred operating day with our clinic at +91 99719 63789 before visiting.`
+                );
+                setQuickReplies(["Book an Appointment", "Talk to the Clinic", "Main Menu"]);
+                return;
+            }
+
+            // F. Human Handoff / Talk to Clinic (Section 10)
+            if (
+                lower.includes("talk to") ||
+                lower.includes("human") ||
+                lower.includes("person") ||
+                lower.includes("call") ||
+                lower.includes("callback") ||
+                lower.includes("contact")
+            ) {
+                startHumanHandoff();
+                return;
+            }
+
+            // G. FAQs (Section 9)
+            if (lower.includes("new patient")) {
+                appendBotMessage("Yes, we warmly welcome new patients! I can help you submit an appointment request right here. Would you like to book a visit? 😊");
+                setQuickReplies(["Book an Appointment", "Main Menu"]);
+                return;
+            }
+
+            if (lower.includes("doctor") || lower.includes("chaudhary") || lower.includes("dentist")) {
+                appendBotMessage(
+                    "Our clinic is led by Dr. K.D. Chaudhary (MDS) along with a specialist dental team with 21+ years of clinical experience in Prosthodontics, Dental Implants, Full Mouth Rehabilitation, and Smile Design.\nWould you like to book a consultation?"
+                );
+                setQuickReplies(["Book an Appointment", "Explore Dental Treatments", "Main Menu"]);
+                return;
+            }
+
+            // Fallback (Rule 11: Escalate unknown questions politely)
+            appendBotMessage(
+                "Thank you for reaching out! For specific clinical advice or detailed queries, our dental team would be glad to assist you personally. You can call us at +91 99719 63789 or request an appointment below. 😊"
+            );
+            setQuickReplies([
+                "Book an Appointment",
+                "Explore Dental Treatments",
+                "Talk to the Clinic",
+                "Clinic Location & Timings"
+            ]);
+        }
+
+        // =========================================================================
+        // SECTION 4: STEP-BY-STEP APPOINTMENT BOOKING FLOW
+        // =========================================================================
+        function startBookingFlow(preselectedTreatment = "") {
+            chatState.flow = "BOOKING";
+            chatState.leadData = createEmptyLead();
+            chatState.editingField = null;
+
+            if (preselectedTreatment) {
+                chatState.leadData.treatment_interest = preselectedTreatment;
+            }
+
+            chatState.step = 1;
+            setQuickReplies(["Cancel"]);
+            appendBotMessage("Sure! I'd be happy to help you book an appointment. May I know your full name? 😊");
+        }
+
+        function handleBookingStep(input) {
+            const lower = input.toLowerCase();
+
+            // Handle Field Editing if user clicked "Edit Details"
+            if (chatState.editingField) {
+                const field = chatState.editingField;
+                if (field === "phone" && !isValidIndianPhone(input)) {
+                    appendBotMessage("Please enter a valid 10-digit Indian mobile number (e.g., 9876543210) so our team can reach you. 📱");
+                    return;
+                }
+                if (field === "name") chatState.leadData.patient_name = input;
+                if (field === "phone") chatState.leadData.patient_phone = normalizePhone(input);
+                if (field === "treatment") chatState.leadData.treatment_interest = input;
+                if (field === "date") chatState.leadData.preferred_date = input;
+                if (field === "time") chatState.leadData.preferred_time = input;
+
+                chatState.editingField = null;
+                chatState.step = 8;
+                showBookingSummary();
+                return;
+            }
+
+            switch (chatState.step) {
+                case 1: // Patient Name
+                    if (input.length < 2) {
+                        appendBotMessage("Could you please share your full name so we can note it for your appointment?");
+                        return;
+                    }
+                    chatState.leadData.patient_name = input;
+                    chatState.step = 2;
+                    appendBotMessage(`Nice to meet you, ${chatState.leadData.patient_name}! 😊 Have you visited Executive Implant Dental Clinic before?`);
+                    setQuickReplies([
+                        "Yes, I'm an existing patient",
+                        "No, this will be my first visit"
+                    ]);
+                    break;
+
+                case 2: // New or Existing Patient
+                    if (lower.includes("existing") || lower.includes("yes")) {
+                        chatState.leadData.patient_type = "Existing Patient";
+                    } else {
+                        chatState.leadData.patient_type = "New Patient";
+                    }
+
+                    // If treatment was already preselected (e.g. Implant Consultation), skip Step 3
+                    if (chatState.leadData.treatment_interest) {
+                        chatState.step = 4;
+                        appendBotMessage(`Got it! What's the best mobile number for our team to contact you regarding your ${chatState.leadData.treatment_interest} appointment? 📱`);
+                        setQuickReplies(["Cancel"]);
+                    } else {
+                        chatState.step = 3;
+                        appendBotMessage("What would you like to consult the dentist about? 🦷");
+                        setQuickReplies([
+                            "Dental implants / Missing teeth",
+                            "Tooth pain",
+                            "Root canal treatment",
+                            "Teeth cleaning / Scaling",
+                            "Teeth whitening",
+                            "Braces / Clear aligners",
+                            "Crowns / Bridges",
+                            "Gum problems",
+                            "Wisdom tooth",
+                            "Dental emergency / Injury",
+                            "Child's dental care",
+                            "Smile makeover / Cosmetic dentistry",
+                            "Full mouth rehabilitation",
+                            "Other / Not sure"
+                        ]);
+                    }
+                    break;
+
+                case 3: // Dental Concern / Treatment
+                    if (lower === "other / not sure" || lower === "other") {
+                        chatState.step = 3.5;
+                        appendBotMessage("Please briefly describe your dental concern or what you'd like to discuss with the dentist (no need to share sensitive medical records).");
+                        setQuickReplies(["General Checkup", "Cancel"]);
+                        return;
+                    }
+                    chatState.leadData.treatment_interest = input;
+                    chatState.step = 4;
+                    appendBotMessage("What's the best mobile number for our team to contact you regarding your appointment? 📱");
+                    setQuickReplies(["Cancel"]);
+                    break;
+
+                case 3.5: // Custom "Other" Concern Description
+                    chatState.leadData.treatment_interest = `Other: ${input}`;
+                    chatState.step = 4;
+                    appendBotMessage("Thank you for sharing that. What's the best mobile number for our team to contact you regarding your appointment? 📱");
+                    setQuickReplies(["Cancel"]);
+                    break;
+
+                case 4: // Phone Number Validation
+                    if (!isValidIndianPhone(input)) {
+                        appendBotMessage("That doesn't look like a complete Indian mobile number. Please enter a valid 10-digit mobile number (starting with 6–9) so our clinic team can reach you. 📱");
+                        return;
+                    }
+                    chatState.leadData.patient_phone = normalizePhone(input);
+                    chatState.step = 5;
+                    appendBotMessage("What date would you prefer for your visit? 📅 Please pick a date below:");
+                    setQuickReplies([], "calendar");
+                    break;
+
+                case 5: // Preferred Date
+                    chatState.leadData.preferred_date = input;
+                    chatState.step = 6;
+                    appendBotMessage("What time would be convenient for you?");
+                    setQuickReplies([
+                        "Morning (9 AM – 12 PM)",
+                        "Afternoon (12 PM – 4 PM)",
+                        "Evening (4 PM – 9 PM)",
+                        "Flexible"
+                    ]);
+                    break;
+
+                case 6: // Preferred Time
+                    chatState.leadData.preferred_time = input;
+                    chatState.step = 7;
+                    appendBotMessage("Is there anything else you'd like our dentist to know before your visit? (Optional — please avoid sharing sensitive medical documents here.)");
+                    setQuickReplies(["Skip / None"]);
+                    break;
+
+                case 7: // Additional Notes (Optional)
+                    chatState.leadData.additional_notes = (lower === "skip / none" || lower === "skip" || lower === "none") ? "" : input;
+                    chatState.step = 8;
+                    showBookingSummary();
+                    break;
+
+                case 8: // Summary Confirmation / Edit
+                    if (lower.includes("confirm")) {
+                        finalizeBookingRequest();
+                    } else if (lower.includes("edit")) {
+                        chatState.step = 8.5;
+                        appendBotMessage("Which detail would you like to update?");
+                        setQuickReplies([
+                            "Edit Name",
+                            "Edit Phone",
+                            "Edit Treatment",
+                            "Edit Date",
+                            "Edit Time",
+                            "Back to Summary"
+                        ]);
+                    } else {
+                        appendBotMessage("Please choose one of the options below to proceed with your appointment request.");
+                        setQuickReplies(["Confirm Appointment Request", "Edit Details", "Cancel"]);
+                    }
+                    break;
+
+                case 8.5: // Choosing which field to edit
+                    if (lower.includes("name")) {
+                        chatState.editingField = "name";
+                        appendBotMessage("Please enter your updated full name:");
+                        setQuickReplies([]);
+                    } else if (lower.includes("phone")) {
+                        chatState.editingField = "phone";
+                        appendBotMessage("Please enter your updated 10-digit Indian mobile number:");
+                        setQuickReplies([]);
+                    } else if (lower.includes("treatment")) {
+                        chatState.editingField = "treatment";
+                        appendBotMessage("Please select or type your preferred treatment:");
+                        setQuickReplies(["Dental implants / Missing teeth", "Tooth pain", "Root canal treatment", "Teeth cleaning / Scaling", "Braces / Clear aligners", "Smile makeover"]);
+                    } else if (lower.includes("date")) {
+                        chatState.editingField = "date";
+                        appendBotMessage("Please select your new preferred date:");
+                        setQuickReplies([], "calendar");
+                    } else if (lower.includes("time")) {
+                        chatState.editingField = "time";
+                        appendBotMessage("Please select your new preferred time:");
+                        setQuickReplies(["Morning (9 AM – 12 PM)", "Afternoon (12 PM – 4 PM)", "Evening (4 PM – 9 PM)", "Flexible"]);
+                    } else {
+                        chatState.step = 8;
+                        showBookingSummary();
+                    }
+                    break;
+            }
+        }
+
+        function showBookingSummary() {
+            const d = chatState.leadData;
+            const summary = `Here's your appointment request:\n👤 Name: ${d.patient_name}\n📱 Phone: ${d.patient_phone}\n🦷 Treatment: ${d.treatment_interest}\n👥 Patient: ${d.patient_type}\n📅 Preferred Date: ${d.preferred_date}\n⏰ Preferred Time: ${d.preferred_time}${d.additional_notes ? `\n📝 Notes: ${d.additional_notes}` : ""}\n\nWould you like to submit this appointment request?`;
+            
+            appendBotMessage(summary);
+            setQuickReplies([
+                "Confirm Appointment Request",
+                "Edit Details",
+                "Cancel"
+            ]);
+        }
+
+        function finalizeBookingRequest() {
+            const lead = { ...chatState.leadData, timestamp: new Date().toLocaleString("en-IN") };
+            chatState.submittedLeads.unshift(lead);
+            updateLeadBadge();
+
+            // Section 4 Step 9: Differentiate Request vs Confirmed Slot (liveBookingConnected = false)
+            const msg = `Thank you, ${lead.patient_name}! 😊 Your appointment request has been submitted successfully. Our clinic team will contact you at ${lead.patient_phone} to confirm your preferred date and time.\n\nPlease note that your appointment is not confirmed until our team confirms the slot.\nFor urgent assistance, call +91 99719 63789.`;
+
+            appendBotMessage(msg);
+            setQuickReplies([
+                "View Clinic Location",
+                "Explore Dental Treatments",
+                "Main Menu"
+            ]);
+
+            chatState.flow = "IDLE";
+            chatState.step = 0;
+            chatState.leadData = createEmptyLead();
+        }
+
+        // =========================================================================
+        // SECTION 7: URGENT DENTAL PAIN / EMERGENCY TRIAGE FLOW
+        // =========================================================================
+        function startUrgentTriage(initialTrigger) {
+            chatState.flow = "URGENT_TRIAGE";
+            chatState.step = 1;
+            chatState.leadData = createEmptyLead();
+            chatState.leadData.urgency = "Urgent";
+            chatState.leadData.lead_status = "URGENT DENTAL ENQUIRY";
+
+            const hasRedFlag = /facial swelling|fever|severe pain|uncontrolled bleeding|trauma/i.test(initialTrigger);
+            const prefix = hasRedFlag
+                ? "I'm sorry you're experiencing this—symptoms like facial swelling, fever, severe pain, or trauma need prompt professional evaluation. "
+                : "I'm sorry you're experiencing this. Dental pain can be uncomfortable. I can help you request a priority appointment with our clinic team.\n\n";
+
+            appendBotMessage(`${prefix}May I have your full name first?`);
+            setQuickReplies(["Cancel"]);
+        }
+
+        function handleUrgentTriageStep(input) {
+            switch (chatState.step) {
+                case 1:
+                    chatState.leadData.patient_name = input;
+                    chatState.step = 2;
+                    appendBotMessage(`Thank you, ${input}. What is the best mobile number for our clinic team to call you right away? 📱`);
+                    break;
+
+                case 2:
+                    if (!isValidIndianPhone(input)) {
+                        appendBotMessage("Please share a valid 10-digit Indian mobile number so our team can reach you quickly. 📱");
+                        return;
+                    }
+                    chatState.leadData.patient_phone = normalizePhone(input);
+                    chatState.step = 3;
+                    appendBotMessage("Could you briefly describe your concern (e.g., toothache, swelling, broken tooth)?");
+                    setQuickReplies(["Severe tooth pain", "Swelling / Bleeding", "Broken / Chipped tooth", "Dental injury"]);
+                    break;
+
+                case 3:
+                    chatState.leadData.treatment_interest = `Urgent: ${input}`;
+                    chatState.step = 4;
+                    appendBotMessage("Did this problem start recently?");
+                    setQuickReplies(["Yes, today / suddenly", "Started a few days ago", "Ongoing for a while"]);
+                    break;
+
+                case 4:
+                    chatState.leadData.additional_notes = `Onset: ${input}`;
+                    chatState.step = 5;
+                    appendBotMessage("What is your preferred time to be contacted by our team?");
+                    setQuickReplies(["As soon as possible", "Morning (9 AM – 12 PM)", "Afternoon (12 PM – 4 PM)", "Evening (4 PM – 9 PM)"]);
+                    break;
+
+                case 5:
+                    chatState.leadData.preferred_time = input;
+                    chatState.leadData.preferred_date = "Urgent Priority";
+                    chatState.leadData.patient_type = "Not Specified";
+
+                    const lead = { ...chatState.leadData, timestamp: new Date().toLocaleString("en-IN") };
+                    chatState.submittedLeads.unshift(lead);
+                    updateLeadBadge();
+
+                    appendBotMessage(
+                        `Thank you, ${lead.patient_name}. I have marked your request as an URGENT DENTAL ENQUIRY for our clinic team to review and contact you at ${lead.patient_phone}.\n\nPlease note this request is awaiting team confirmation. For immediate assistance, please call +91 99719 63789 directly. 🦷`
+                    );
+                    setQuickReplies(["Clinic Location & Timings", "Main Menu"]);
+
+                    chatState.flow = "IDLE";
+                    chatState.step = 0;
+                    chatState.leadData = createEmptyLead();
+                    break;
+            }
+        }
+
+        // =========================================================================
+        // SECTION 10: HUMAN HANDOFF / CALLBACK REQUEST FLOW
+        // =========================================================================
+        function startHumanHandoff() {
+            chatState.flow = "HANDOFF";
+            chatState.step = 1;
+            chatState.leadData = createEmptyLead();
+            chatState.leadData.lead_status = "Callback Requested";
+
+            appendBotMessage(
+                "Of course! Our clinic team will be happy to assist you personally.\nYou can call us directly at +91 99719 63789, or I can collect your details and request a callback.\n\nMay I know your full name?"
+            );
+            setQuickReplies(["Cancel"]);
+        }
+
+        function handleHandoffStep(input) {
+            switch (chatState.step) {
+                case 1:
+                    chatState.leadData.patient_name = input;
+                    chatState.step = 2;
+                    appendBotMessage(`Thank you, ${input}. What is your 10-digit mobile number for the callback? 📱`);
+                    break;
+
+                case 2:
+                    if (!isValidIndianPhone(input)) {
+                        appendBotMessage("Please enter a valid 10-digit Indian mobile number so our receptionist can call you back. 📱");
+                        return;
+                    }
+                    chatState.leadData.patient_phone = normalizePhone(input);
+                    chatState.step = 3;
+                    appendBotMessage("Briefly, what is your reason for contacting the clinic?");
+                    setQuickReplies(["Treatment Enquiry", "Appointment Reschedule", "Dental Implants", "Other Question"]);
+                    break;
+
+                case 3:
+                    chatState.leadData.treatment_interest = `Callback: ${input}`;
+                    chatState.step = 4;
+                    appendBotMessage("What is your preferred callback time?");
+                    setQuickReplies(["Anytime (9 AM – 9 PM)", "Morning (9 AM – 12 PM)", "Afternoon (12 PM – 4 PM)", "Evening (4 PM – 9 PM)"]);
+                    break;
+
+                case 4:
+                    chatState.leadData.preferred_time = input;
+                    const lead = { ...chatState.leadData, timestamp: new Date().toLocaleString("en-IN") };
+                    chatState.submittedLeads.unshift(lead);
+                    updateLeadBadge();
+
+                    appendBotMessage(
+                        `Thank you, ${lead.patient_name}! 😊 Your callback request has been recorded for our reception team to reach you at ${lead.patient_phone} (${lead.preferred_time}).\n\nPlease note a callback time is not guaranteed until our team reaches out. If you need immediate help, feel free to call +91 99719 63789.`
+                    );
+                    setQuickReplies(["Book an Appointment", "Clinic Location & Timings", "Main Menu"]);
+
+                    chatState.flow = "IDLE";
+                    chatState.step = 0;
+                    chatState.leadData = createEmptyLead();
+                    break;
+            }
+        }
+
+        // =========================================================================
+        // VALIDATION & CLINIC CRM LEAD INSPECTOR
+        // =========================================================================
+        function isValidIndianPhone(raw) {
+            const digits = raw.replace(/\D/g, "");
+            if (digits.length === 10 && /^[6-9]\d{9}$/.test(digits)) return true;
+            if (digits.length === 12 && digits.startsWith("91") && /^[6-9]\d{9}$/.test(digits.slice(2))) return true;
+            return false;
+        }
+
+        function normalizePhone(raw) {
+            const digits = raw.replace(/\D/g, "");
+            const ten = digits.length === 12 ? digits.slice(2) : digits;
+            return `+91 ${ten.slice(0, 5)} ${ten.slice(5)}`;
+        }
+
+        function updateLeadBadge() {
+            document.getElementById("lead-badge-count").textContent = chatState.submittedLeads.length;
+        }
+
+        function toggleLeadInspector() {
+            const modal = document.getElementById("lead-inspector-modal");
+            const isHidden = modal.classList.contains("hidden");
+            if (isHidden) {
+                renderLeadRecords();
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            } else {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function renderLeadRecords() {
+            const container = document.getElementById("lead-records-container");
+            if (chatState.submittedLeads.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-slate-500">
+                        <i class="fa-regular fa-folder-open text-3xl text-slate-300 mb-2"></i>
+                        <p class="text-sm font-medium text-slate-700">No appointment or callback leads yet</p>
+                        <p class="text-xs mt-1">Complete a booking, urgent pain triage, or callback flow in the chatbot to inspect the structured JSON output here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = chatState.submittedLeads.map((lead, idx) => {
+                // Exact schema required in Section 12
+                const cleanSchema = {
+                    patient_name: lead.patient_name,
+                    patient_phone: lead.patient_phone,
+                    patient_email: lead.patient_email,
+                    patient_type: lead.patient_type,
+                    treatment_interest: lead.treatment_interest,
+                    preferred_date: lead.preferred_date,
+                    preferred_time: lead.preferred_time,
+                    additional_notes: lead.additional_notes,
+                    lead_status: lead.lead_status,
+                    urgency: lead.urgency,
+                    source: lead.source
+                };
+
+                const badgeColor = lead.urgency === "Urgent"
+                    ? "bg-rose-100 text-rose-800 border-rose-200"
+                    : "bg-teal-100 text-teal-800 border-teal-200";
+
+                return `
+                    <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold text-slate-900">Lead #${chatState.submittedLeads.length - idx}</span>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${badgeColor}">${lead.urgency}</span>
+                                <span class="text-[11px] font-medium text-slate-500">${lead.lead_status}</span>
+                            </div>
+                            <span class="text-[11px] text-slate-400">${lead.timestamp}</span>
+                        </div>
+                        <pre class="bg-slate-900 text-emerald-300 text-xs p-3.5 rounded-lg overflow-x-auto font-mono leading-relaxed">${JSON.stringify(cleanSchema, null, 2)}</pre>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Initialize Page & Chatbot on Load
+        window.onload = function () {
+            renderLandingServices();
+            showWelcomeMessage();
+        };
+    </script>
+</body>
+</html>
